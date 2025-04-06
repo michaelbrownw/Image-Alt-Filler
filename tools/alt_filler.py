@@ -48,6 +48,7 @@ def fix_html(line: str) -> str:
         if not src_m:
             return full
         alt_m = ALT_ATTR.search(attrs)
+        # If alt explicitly empty, still fill; if non-empty, keep.
         if alt_m and alt_m.group(1).strip():
             return full
         alt_val = gen_alt_from_src(src_m.group(1))
